@@ -1,0 +1,228 @@
+:root {
+  --bg: #111;
+  --panel: #1e1e1e;
+  --text: #fff;
+  --border: #333;
+  --accent: #00e5ff;
+  --input: #1e1e1e;
+  --primary: rgb(255, 39, 39);
+  --secondary: rgb(255, 111, 0);
+}
+
+[data-theme="light"] {
+  --bg: #f5f5f5;
+  --panel: #ffffff;
+  --text: #111;
+  --border: #ccc;
+  --accent: #0066ff;
+  --input: #f5f5f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+}
+html {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+
+  // toolbar
+  .toolbar {
+    height: 5rem;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 2rem;
+
+    .logo {
+      font-weight: 600;
+      font-size: 1.7rem;
+      cursor: none;
+      background: linear-gradient(
+        to right bottom,
+        var(--primary),
+        var(--secondary)
+      );
+      color: transparent;
+      background-clip: text;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+
+      button {
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.2rem 0.5rem 0.3rem 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 400;
+        cursor: pointer;
+        background: linear-gradient(
+          to right bottom,
+          var(--primary),
+          var(--secondary)
+        );
+      }
+    }
+
+    button {
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.2rem 0.5rem 0.3rem 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 400;
+      cursor: pointer;
+      background: linear-gradient(
+        to right bottom,
+        var(--primary),
+        var(--secondary)
+      );
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+
+      #themeSwitch {
+        cursor: pointer;
+      }
+    }
+  }
+
+  // editor
+  .editor {
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 17% 1fr 19%;
+    gap: 0.7rem;
+    height: calc(100vh - 5rem);
+
+    .panel {
+      padding: 0.5rem;
+      border: 1.5px solid var(--border);
+    }
+
+    .layers {
+      h3 {
+        padding-bottom: 1.5rem;
+      }
+      border-radius: 1rem 0.2rem 0.2rem 1rem;
+      ul {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        li {
+          list-style-type: none;
+          cursor: pointer;
+        }
+      }
+
+      button {
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.2rem 0.5rem 0.3rem 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 400;
+        cursor: pointer;
+        background: linear-gradient(
+          to right bottom,
+          var(--primary),
+          var(--secondary)
+        );
+      }
+    }
+
+    .properties {
+      border-radius: 0.2rem 1rem 1rem 0.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+
+      input {
+        padding: 0.2rem 0.5rem;
+        background-color: var(--input);
+        border: 2px solid var(--border);
+        border-radius: 0.25rem;
+        outline: none;
+        color: var(--text);
+      }
+
+      .labels {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+    }
+
+    // canvas
+    #canvas {
+      border: 1.5px solid var(--border);
+      border-radius: 0.2rem;
+      position: relative;
+      background-color: var(--border);
+      overflow: hidden;
+
+      .element {
+        position: absolute;
+        cursor: move;
+      }
+
+      .element.selected {
+        outline: 2px solid var(--accent);
+      }
+    }
+
+    .handle {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      position: absolute;
+    }
+
+    .tl {
+      top: -4px;
+      left: -4px;
+      cursor: nwse-resize;
+    }
+    .tr {
+      top: -4px;
+      right: -4px;
+      cursor: nesw-resize;
+    }
+    .bl {
+      bottom: -4px;
+      left: -4px;
+      cursor: nesw-resize;
+    }
+    .br {
+      bottom: -4px;
+      right: -4px;
+      cursor: nwse-resize;
+    }
+  }
+}

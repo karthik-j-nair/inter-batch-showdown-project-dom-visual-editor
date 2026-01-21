@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM - visual editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="light">
+    <!-- hearder -->
+    <header class="toolbar">
+        <h1 class="logo"><span class="first">DOM</span> <span class="second">Visual Editor</span></h1>
+
+        <div class="buttons">
+            <button id="add-rect">Add Rectangle</button>
+            <button id="add-text">Add Text</button>
+            <button id="export-json">Export JSON</button>
+            <button id="export-html">Export HTML</button>
+        </div>
+
+        <button id="themeBtn">Dark Theme</button>
+    </header>
+
+
+
+    <!-- main editor part -->
+    <div class="editor">
+        <aside class="panel layers">
+            <h3>Layers</h3>
+            <ul id="layersList"></ul>
+
+            <div class="layer-controls">
+                <button id="layer-up">Move Up</button>
+                <button id="layer-down">Move Down</button>
+            </div>
+        </aside>
+
+        <main id="canvas"></main>
+
+        <aside class="panel properties">
+            <h3>Properties</h3>
+
+            <div class="labels">
+                <label>Width <input type="number" id="prop-width"></label>
+                <label>Height <input type="number" id="prop-height"></label>
+                <label>Background <input type="color" id="prop-bg"></label>
+                <label>Rotation <input type="number" id="prop-rotate"></label>
+                <label>Text <input type="text" id="prop-text"></label>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
